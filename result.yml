@@ -1657,6 +1657,18 @@ paths:
                 tag_name[]:
                   type: string
                   example: Fast Acceptance
+                field_of_education:
+                  type: string
+                  example: Science
+                eligibility_criteria[0][highest_qualification]:
+                  type: string
+                  example: High School
+                eligibility_criteria[0][gpa]:
+                  type: number
+                  example: '3.5'
+                eligibility_criteria[0][percentage]:
+                  type: integer
+                  example: '75'
       security:
         - bearerAuth: []
       parameters:
@@ -4148,6 +4160,190 @@ paths:
           description: Successful response
           content:
             application/json: {}
+  /api/student/edit/{id}:
+    post:
+      tags:
+        - Student > Student
+      summary: update student data
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                  example: Hancie
+                middle_name:
+                  type: string
+                  example: Wanem
+                last_name:
+                  type: string
+                  example: Phago
+                email:
+                  type: string
+                  example: hanciewanemphago@gmail.com
+                nationality:
+                  type: string
+                  example: Nepalese
+                mobile_no:
+                  type: integer
+                  example: '243434545'
+                merital_status:
+                  type: string
+                  example: Single
+                dob:
+                  type: string
+                  example: '2003-01-20'
+                country:
+                  type: string
+                  example: Nepal {Use Country API}
+                province:
+                  type: string
+                  example: Koshi Province {Use Province API}
+                district:
+                  type: string
+                  example: Jhapa
+                address:
+                  type: string
+                  example: Bhadrapur
+                agent_company_id:
+                  type: integer
+                  example: '1'
+                profile_image:
+                  type: string
+                  format: binary
+                passport_image:
+                  type: string
+                  format: binary
+                passport_number:
+                  type: integer
+                  example: '4545656'
+                passport_expiry_date:
+                  type: string
+                  example: '2020-01-20'
+                referral_source:
+                  type: string
+                  example: Facebook
+                country_of_education:
+                  type: string
+                  example: Nepal
+                highest_level_of_education:
+                  type: string
+                  example: Bachlor
+                grading_scheme:
+                  type: string
+                  example: GPA
+                average_grade:
+                  type: number
+                  example: '3.5'
+                _method:
+                  type: string
+                  example: PUT
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: id
+          in: path
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          headers:
+            Date:
+              schema:
+                type: string
+                example: Sat, 28 Sep 2024 17:02:41 GMT
+            Server:
+              schema:
+                type: string
+                example: Apache
+            Cache-Control:
+              schema:
+                type: string
+                example: no-cache, private
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                example: '*'
+            Vary:
+              schema:
+                type: string
+                example: Authorization
+            Upgrade:
+              schema:
+                type: string
+                example: h2,h2c
+            Connection:
+              schema:
+                type: string
+                example: Upgrade, Keep-Alive
+            Keep-Alive:
+              schema:
+                type: string
+                example: timeout=5, max=100
+            Transfer-Encoding:
+              schema:
+                type: string
+                example: chunked
+            Content-Type:
+              schema:
+                type: string
+                example: application/json
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                data:
+                  id: 7
+                  name: Hancie Wanem Phago
+                  email: hanciephago111@gmail.com
+                  nationality: Nepalese
+                  mobile_no: '243434545'
+                  merital_status: Single
+                  dob: '2003-01-20'
+                  country: Nepal {Use Country API}
+                  province: Koshi Province {Use Province API}
+                  district: Jhapa
+                  address: Bhadrapur
+                  agent_company_id: '1'
+                  profile_image: https://api.rbabroads.com/storage/16/IMG_2816.jpg
+                  passport_image: https://api.rbabroads.com/storage/17/IMG_0658.JPG
+                  student_more_details:
+                    id: 5
+                    first_name: Hancie
+                    middle_name: Wanem
+                    last_name: Phago
+                    passport_number: '4545656'
+                    passport_expiry_date: '2020-01-20'
+                    referral_source: Facebook
+                    country_of_education: Nepal
+                    highest_level_of_education: Bachlor
+                    grading_scheme: GPA
+                    average_grade: '3.5'
+                    kyc_verification: pending
+                  student_test-scores:
+                    id: 5
+                    created_user_id: 2
+                    student_id: 7
+                    test_type: IELTS
+                    date_of_exam: '2023-01-20'
+                    overall_score: '7.9'
+                    learning_score: '6.7'
+                    reading_score: '6.6'
+                    speaking_score: '7.3'
+                    writing_score: '7.4'
+                    created_at: '2024-09-28T17:02:41.000000Z'
+                    updated_at: '2024-09-28T17:02:41.000000Z'
+                message: Student Verification Has Been Sent Successfully!
   /api/student/student-applications:
     get:
       tags:
